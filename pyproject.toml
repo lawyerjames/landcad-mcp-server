@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "landcad-mcp-server"
+version = "0.1.0"
+description = "MCP Server for cadastral map processing and land subdivision"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.0.0",
+    "ezdxf>=1.0.0",
+    "shapely>=2.0.0",
+    "PyMuPDF>=1.23.0",
+    "numpy>=1.24.0",
+]
+
+[project.scripts]
+landcad-mcp = "landcad_mcp:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/landcad_mcp"]
