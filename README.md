@@ -8,16 +8,58 @@
 
 ## 安裝
 
+直接從 GitHub 安裝套件（推薦）：
+
 ```bash
+pip install git+https://github.com/lawyerjames/landcad-mcp-server.git
+```
+
+或先 clone 再以開發模式安裝：
+
+```bash
+git clone https://github.com/lawyerjames/landcad-mcp-server.git
 cd landcad-mcp-server
 pip install -e .
 ```
 
 ## 註冊到 Claude Code
 
+安裝完成後，用 `claude mcp add` 把套件註冊給 Claude Code。
+`-- python -m landcad_mcp` 就是直接引用已安裝的 `landcad_mcp` 套件。
+
 ```bash
+# 只在目前專案可用（預設 local scope）
 claude mcp add landcad -- python -m landcad_mcp
+
+# 所有專案都可用（user scope，建議）
+claude mcp add landcad -s user -- python -m landcad_mcp
 ```
+
+確認是否註冊成功：
+
+```bash
+claude mcp list
+```
+
+註冊後請**重新開啟 Claude Code**（MCP Server 於啟動時載入），即可用自然語言呼叫工具。
+
+### 或用 .mcp.json 引用（隨專案分享）
+
+若希望團隊成員 clone 專案後就能自動取得此 MCP Server，
+在專案根目錄放一個 `.mcp.json`，直接引用已安裝的套件：
+
+```json
+{
+  "mcpServers": {
+    "landcad": {
+      "command": "python",
+      "args": ["-m", "landcad_mcp"]
+    }
+  }
+}
+```
+
+Claude Code 開啟該專案時會偵測到此檔並提示啟用。
 
 ## 工具說明
 
